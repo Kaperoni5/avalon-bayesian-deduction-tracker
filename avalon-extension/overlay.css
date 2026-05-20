@@ -1,0 +1,335 @@
+#avalon-tracker {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  width: 280px;
+  background: #1a1a2e;
+  border: 1px solid #444;
+  border-radius: 8px;
+  z-index: 99999;
+  font-family: monospace;
+  font-size: 13px;
+  color: #eee;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  user-select: none;
+}
+
+/* ── header ── */
+#avalon-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #16213e;
+  border-radius: 8px 8px 0 0;
+  cursor: grab;
+}
+#avalon-header:active { cursor: grabbing; }
+#avalon-title { font-weight: bold; font-size: 13px; color: #a0c4ff; }
+#avalon-header-right { display: flex; gap: 6px; align-items: center; }
+#avalon-minimize {
+  cursor: pointer; color: #aaa; font-size: 16px; line-height: 1;
+  padding: 0 4px;
+}
+#avalon-minimize:hover { color: #fff; }
+
+/* ── me is res checkbox ── */
+#avalon-me-res-wrap {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: #a0c4ff; cursor: pointer;
+}
+#avalon-me-res-wrap input { cursor: pointer; accent-color: #4ade80; }
+
+/* ── body ── */
+#avalon-body { padding: 6px 0; }
+#avalon-body.hidden { display: none; }
+
+/* ── player rows ── */
+.av-player {
+  padding: 4px 10px;
+  border-bottom: 1px solid #2a2a4a;
+}
+.av-player:last-child { border-bottom: none; }
+
+.av-player-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.av-seat { color: #666; width: 14px; flex-shrink: 0; }
+
+.av-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+
+/* probability bar */
+.av-bar-wrap {
+  width: 60px; height: 8px;
+  background: #333;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.av-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s, background 0.3s;
+}
+
+/* alignment coloring on the whole row */
+.av-player.av-res  .av-name { color: #4ade80; }
+.av-player.av-spy  .av-name { color: #f87171; }
+.av-player.av-sure-res .av-bar { background: #4ade80; }
+.av-player.av-sure-spy .av-bar { background: #f87171; }
+.av-player.av-unsure   .av-bar { background: #facc15; }
+
+/* pov toggle button */
+.av-pov-btn {
+  background: none;
+  border: 1px solid #555;
+  border-radius: 3px;
+  color: #aaa;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 1px 4px;
+  flex-shrink: 0;
+}
+.av-pov-btn:hover { border-color: #a0c4ff; color: #a0c4ff; }
+.av-pov-btn.active { border-color: #a0c4ff; color: #a0c4ff; background: #1e3a5f; }
+
+/* add constraint button */
+.av-add-btn {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.av-add-btn:hover { color: #a0c4ff; }
+
+/* ── constraints list ── */
+.av-constraints {
+  margin-top: 3px;
+  padding-left: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+}
+.av-constraints.open { display: flex; }
+
+.av-constraint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #aaa;
+  padding: 1px 0;
+}
+.av-constraint-row:hover { color: #eee; }
+
+.av-constraint-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+
+.av-delete-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #f87171;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+.av-constraint-row:hover .av-delete-btn { display: block; }
+
+/* ── constraint input form ── */
+.av-input-form {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: #0f0f23;
+  border-top: 1px solid #2a2a4a;
+}
+.av-input-form.open { display: flex; }
+
+.av-input-form input, .av-input-form select {
+  background: #1a1a2e;
+  border: 1px solid #444;
+  color: #eee;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+  font-family: monospace;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.av-input-form-row {
+  display: flex; gap: 4px;
+}
+
+.av-input-form button {
+  background: #1e3a5f;
+  border: 1px solid #a0c4ff;
+  color: #a0c4ff;
+  border-radius: 4px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: monospace;
+}
+.av-input-form button:hover { background: #2a4f7f; }
+.av-input-form .av-cancel-btn {
+  background: none;
+  border-color: #555;
+  color: #aaa;
+}
+
+/* ── init form ── */
+#avalon-init-form {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#avalon-init-form input {
+  background: #1a1a2e;
+  border: 1px solid #444;
+  color: #eee;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-family: monospace;
+  width: 100%;
+  box-sizing: border-box;
+}
+#avalon-init-form button {
+  background: #1e3a5f;
+  border: 1px solid #a0c4ff;
+  color: #a0c4ff;
+  border-radius: 4px;
+  padding: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: monospace;
+}
+#avalon-init-form button:hover { background: #2a4f7f; }
+#avalon-init-hint { font-size: 10px; color: #666; }
+
+/* ── read buttons ── */
+.av-read-btns { display: none; gap: 3px; }
+.av-spy-btn, .av-res-btn {
+  border: none; border-radius: 3px;
+  font-size: 11px; font-weight: bold;
+  padding: 2px 5px; cursor: pointer; flex-shrink: 0;
+}
+.av-spy-btn { background: #f87171; color: #1a1a2e; }
+.av-res-btn { background: #4ade80; color: #1a1a2e; }
+.av-spy-btn:hover { background: #fca5a5; }
+.av-res-btn:hover { background: #86efac; }
+
+/* ── selected reader row ── */
+.av-player.av-selected { background: #1e2a4a; border-left: 2px solid #a0c4ff; }
+
+/* ── spy prob text ── */
+.av-spy-prob { font-size: 10px; color: #aaa; flex-shrink: 0; width: 28px; text-align: right; }
+
+/* ── expand button ── */
+.av-expand-btn {
+  background: none; border: none; color: #555;
+  cursor: pointer; font-size: 11px; padding: 0 2px; flex-shrink: 0;
+}
+.av-expand-btn:hover { color: #aaa; }
+
+/* ── dropdown ── */
+.av-dropdown {
+  padding: 4px 10px 6px 22px;
+  border-top: 1px solid #2a2a4a;
+  background: #0f0f23;
+}
+
+/* ── prob rows ── */
+.av-prob-row {
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: #888; padding: 1px 0;
+}
+
+/* ── custom constraint form ── */
+.av-custom-form { margin-top: 4px; }
+.av-custom-input {
+  background: #1a1a2e; border: 1px solid #444; color: #eee;
+  border-radius: 4px; padding: 3px 6px; font-size: 11px;
+  font-family: monospace; width: 100%; box-sizing: border-box;
+  margin-bottom: 4px;
+}
+
+/* ── hard info buttons ── */
+#avalon-hard-btns {
+  display: flex; gap: 4px; padding: 6px 10px 4px;
+  border-bottom: 1px solid #2a2a4a;
+}
+.av-hard-action-btn {
+  flex: 1; background: #1e3a5f; border: 1px solid #a0c4ff;
+  color: #a0c4ff; border-radius: 4px; padding: 3px 0;
+  cursor: pointer; font-size: 11px; font-family: monospace;
+}
+.av-hard-action-btn:hover { background: #2a4f7f; }
+
+/* ── hard constraints list ── */
+#avalon-hard-list {
+  padding: 0 10px;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+/* ── modal ── */
+#avalon-modal {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: #0f0f23;
+  border: 1px solid #a0c4ff;
+  border-radius: 8px;
+  padding: 10px;
+  z-index: 100000;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.av-modal-title { font-size: 13px; font-weight: bold; color: #a0c4ff; margin-bottom: 6px; }
+.av-modal-hint  { font-size: 10px; color: #888; margin-bottom: 6px; }
+.av-modal-players { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.av-modal-player {
+  background: #1a1a2e; border: 1px solid #444; color: #ccc;
+  border-radius: 4px; padding: 3px 7px; cursor: pointer;
+  font-size: 11px; font-family: monospace;
+}
+.av-modal-player:hover { border-color: #a0c4ff; color: #fff; }
+.av-modal-player.active { background: #1e3a5f; border-color: #a0c4ff; color: #a0c4ff; }
+.av-modal-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.av-modal-select {
+  background: #1a1a2e; border: 1px solid #444; color: #eee;
+  border-radius: 4px; padding: 2px 6px; font-size: 11px;
+}
+.av-modal-confirm {
+  background: #1e3a5f; border: 1px solid #a0c4ff; color: #a0c4ff;
+  border-radius: 4px; padding: 3px 10px; cursor: pointer; font-size: 11px;
+}
+.av-modal-confirm:hover { background: #2a4f7f; }
+.av-modal-cancel {
+  background: none; border: 1px solid #555; color: #aaa;
+  border-radius: 4px; padding: 3px 10px; cursor: pointer; font-size: 11px;
+}
